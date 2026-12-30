@@ -12,7 +12,7 @@ This page lists what each provider's own documentation says it brings over. Ever
 |---|---|---|---|---|---|
 | **Card subscriptions** | Yes, with a card copy you request in Lemon Squeezy | Yes for eligible stores, through a Paddle-assisted migration. Otherwise customers subscribe again | Yes, most without customers entering the card again | Yes, assisted by their team | Customers enter their card once. Moving saved cards is in development |
 | **PayPal subscriptions** | The subscription switches, the PayPal payment method doesn't | Customers subscribe again | No. Customers buy a new subscription | No. Customers add a card | Customers pay by card |
-| **Cards issued in India** | The card moves, the approval for recurring charges doesn't | Ask Paddle | Customers approve the payment method again | Skipped. Customers subscribe again with another card | Customers enter their card once |
+| **Cards issued in India** | The card moves, the approval for recurring charges doesn't | The card moves, but renewals are declined. Customers subscribe again | Customers approve the payment method again | Skipped. Customers subscribe again with another card | Customers enter their card once |
 | **License keys** | Yes, with activated devices | No. Build your own or use a licensing service | No | Yes, but customers activate their devices again | Yes, with the same key codes, through Creem's agent skill |
 | **Files** | Yes | No | No | Not listed as something the tool moves | Yes, by API or CLI |
 | **Source** | [Guide](https://polar.sh/docs/migrate-lemon-squeezy) | [Overview](https://developer.paddle.com/migrate/other-platforms/lemon-squeezy.md), [checklist](https://developer.paddle.com/migrate/other-platforms/lemon-squeezy/migration-checklist.md) | [Overview](https://docs.lemonsqueezy.com/migration), [fulfillment](https://docs.lemonsqueezy.com/migration/digital-fulfillment) | [Tool](https://docs.dodopayments.com/migrate-to-dodo), [subscriptions](https://docs.dodopayments.com/miscellaneous/subscription-migration) | [Overview](https://docs.creem.io/getting-started/migrate), [technical guide](https://docs.creem.io/getting-started/migrate/lemon-squeezy/technical-guide) |
@@ -50,6 +50,13 @@ This page lists what each provider's own documentation says it brings over. Ever
 
 - [ ] Prices are in USD or EUR only.
 - [ ] Checks without an API key are off by default, also on imported products. Turn them on for each product if your app calls the license API directly.
+
+## Two free scripts
+
+- **[Export your license keys and activated devices](https://migratepack.com/guides/lemon-squeezy-license-keys-shutdown-2027/).** Lemon Squeezy has no CSV export for keys, so this one uses its API.
+- **[List your PayPal subscribers by renewal date](https://migratepack.com/guides/lemon-squeezy-paypal-subscriptions-migration/).** The API marks each subscription as `stripe` or `paypal`. ([source](https://docs.lemonsqueezy.com/api/subscriptions/the-subscription-object))
+
+Both run on your computer. We tested them against a simulated API, not a live store.
 
 ## Something wrong or missing?
 

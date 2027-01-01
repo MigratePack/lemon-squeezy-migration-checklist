@@ -27,6 +27,12 @@ This page lists what each provider's own documentation says it brings over. Ever
 - [ ] **New PayPal subscribers.** Lemon Squeezy suggests removing PayPal from your checkout now, so that fewer subscriptions get stuck. ([source](https://docs.lemonsqueezy.com/migration))
 - [ ] **Tax documents and financial records.** Download them before access ends on March 31, 2027. ([source](https://docs.lemonsqueezy.com/migration/faq))
 
+**If your app reacts to Lemon Squeezy webhooks**
+
+- [ ] A subscription that moves to Stripe arrives as `subscription_migrated` with the status `expired` and `cancelled: true`, although the customer still pays. An app that removes access on that status locks out paying customers. ([payload](https://docs.lemonsqueezy.com/help/webhooks/example-payloads), [what it means](https://docs.lemonsqueezy.com/migration/digital-fulfillment))
+- [ ] Save the Stripe IDs from `meta.migration` in that event. They are `null` in simulated events, so a simulation can't show that your app saves real ones. ([source](https://docs.lemonsqueezy.com/help/webhooks/example-payloads))
+- [ ] Write the handler so that events can arrive twice or in any order. [Example code and a test list](https://migratepack.com/guides/lemon-squeezy-webhook-subscription-cancelled-trap/)
+
 **If you move to Polar** ([source](https://polar.sh/docs/migrate-lemon-squeezy))
 
 - [ ] A customer who bought the same product more than once keeps **one** license key. The others stay on Lemon Squeezy only.

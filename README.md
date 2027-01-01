@@ -17,6 +17,8 @@ This page lists what each provider's own documentation says it brings over. Ever
 | **Files** | Yes | No | No | Not listed as something the tool moves | Yes, by API or CLI |
 | **Source** | [Guide](https://polar.sh/docs/migrate-lemon-squeezy) | [Overview](https://developer.paddle.com/migrate/other-platforms/lemon-squeezy.md), [checklist](https://developer.paddle.com/migrate/other-platforms/lemon-squeezy/migration-checklist.md) | [Overview](https://docs.lemonsqueezy.com/migration), [fulfillment](https://docs.lemonsqueezy.com/migration/digital-fulfillment) | [Tool](https://docs.dodopayments.com/migrate-to-dodo), [subscriptions](https://docs.dodopayments.com/miscellaneous/subscription-migration) | [Overview](https://docs.creem.io/getting-started/migrate), [technical guide](https://docs.creem.io/getting-started/migrate/lemon-squeezy/technical-guide) |
 
+**Will they accept you?** Each provider refuses some countries and some products. [Their rules side by side](https://migratepack.com/guides/which-provider-accepts-your-product/), read on January 1, 2027.
+
 ## Easy to miss
 
 **Whichever provider you choose**

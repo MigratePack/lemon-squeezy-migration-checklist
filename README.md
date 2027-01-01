@@ -2,20 +2,20 @@
 
 Lemon Squeezy stops processing payments, renewals included, on **March 31, 2027**. It says there will be no extension, that a move can take up to 8 weeks, and that you should start by mid-January. ([Lemon Squeezy](https://docs.lemonsqueezy.com/migration))
 
-This page lists what each provider's own documentation says it brings over. Every row was checked on **December 30, 2026**. Providers change these pages often, so open the link before you decide.
+This page lists what each provider's own documentation says it brings over. The Kelviq column was read on **January 1, 2027**, the other five on **December 30, 2026**. Providers change these pages often, so open the link before you decide.
 
 > **Who wrote this:** [MigratePack](https://migratepack.com). Our $29 kit is sold through Polar, which keeps a fee from each sale. No provider pays us for this page, and no link here earns us a commission. You don't need the kit to use this page. It is based on the linked documentation, and we have not run these migrations on a live store.
 
 ## What moves, by provider
 
-| | Polar | Paddle | Stripe Managed Payments | Dodo Payments | Creem |
-|---|---|---|---|---|---|
-| **Card subscriptions** | Yes, with a card copy you request in Lemon Squeezy | Yes for eligible stores, through a Paddle-assisted migration. Otherwise customers subscribe again | Yes, most without customers entering the card again | Yes, assisted by their team | Customers enter their card once. Moving saved cards is in development |
-| **PayPal subscriptions** | The subscription switches, the PayPal payment method doesn't | Customers subscribe again | No. Customers buy a new subscription | No. Customers add a card | Customers pay by card |
-| **Cards issued in India** | The card moves, the approval for recurring charges doesn't | The card moves, but renewals are declined. Customers subscribe again | Customers approve the payment method again | Skipped. Customers subscribe again with another card | Customers enter their card once |
-| **License keys** | Yes, with activated devices | No. Build your own or use a licensing service | No | Yes, but customers activate their devices again | Yes, with the same key codes, through Creem's agent skill |
-| **Files** | Yes | No | No | Not listed as something the tool moves | Yes, by API or CLI |
-| **Source** | [Guide](https://polar.sh/docs/migrate-lemon-squeezy) | [Overview](https://developer.paddle.com/migrate/other-platforms/lemon-squeezy.md), [checklist](https://developer.paddle.com/migrate/other-platforms/lemon-squeezy/migration-checklist.md) | [Overview](https://docs.lemonsqueezy.com/migration), [fulfillment](https://docs.lemonsqueezy.com/migration/digital-fulfillment) | [Tool](https://docs.dodopayments.com/migrate-to-dodo), [subscriptions](https://docs.dodopayments.com/miscellaneous/subscription-migration) | [Overview](https://docs.creem.io/getting-started/migrate), [technical guide](https://docs.creem.io/getting-started/migrate/lemon-squeezy/technical-guide) |
+| | Polar | Paddle | Stripe Managed Payments | Dodo Payments | Creem | Kelviq |
+|---|---|---|---|---|---|---|
+| **Card subscriptions** | Yes, with a card copy you request in Lemon Squeezy | Yes for eligible stores, through a Paddle-assisted migration. Otherwise customers subscribe again | Yes, most without customers entering the card again | Yes, assisted by their team | Customers enter their card once. Moving saved cards is in development | Yes, with a card copy you request in Lemon Squeezy. Write to Kelviq first: its team then moves the subscriptions with you |
+| **PayPal subscriptions** | The subscription switches, the PayPal payment method doesn't | Customers subscribe again | No. Customers buy a new subscription | No. Customers add a card | Customers pay by card | No. Customers subscribe again. Kelviq doesn't take PayPal |
+| **Cards issued in India** | The card moves, the approval for recurring charges doesn't | The card moves, but renewals are declined. Customers subscribe again | Customers approve the payment method again | Skipped. Customers subscribe again with another card | Customers enter their card once | Not stated |
+| **License keys** | Yes, with activated devices | No. Build your own or use a licensing service | No | Yes, but customers activate their devices again | Yes, with the same key codes, through Creem's agent skill | Yes, with activated devices |
+| **Files** | Yes | No | No | Not listed as something the tool moves | Yes, by API or CLI | Yes |
+| **Source** | [Guide](https://polar.sh/docs/migrate-lemon-squeezy) | [Overview](https://developer.paddle.com/migrate/other-platforms/lemon-squeezy.md), [checklist](https://developer.paddle.com/migrate/other-platforms/lemon-squeezy/migration-checklist.md) | [Overview](https://docs.lemonsqueezy.com/migration), [fulfillment](https://docs.lemonsqueezy.com/migration/digital-fulfillment) | [Tool](https://docs.dodopayments.com/migrate-to-dodo), [subscriptions](https://docs.dodopayments.com/miscellaneous/subscription-migration) | [Overview](https://docs.creem.io/getting-started/migrate), [technical guide](https://docs.creem.io/getting-started/migrate/lemon-squeezy/technical-guide) | [Guide](https://docs.kelviq.com/guides/migrate-from-lemon-squeezy) |
 
 **Will they accept you?** Each provider refuses some countries and some products. [Their rules side by side](https://migratepack.com/guides/which-provider-accepts-your-product/), read on January 1, 2027.
 
@@ -58,6 +58,17 @@ This page lists what each provider's own documentation says it brings over. Ever
 
 - [ ] Prices are in USD or EUR only.
 - [ ] Checks without an API key are off by default, also on imported products. Turn them on for each product if your app calls the license API directly.
+
+**If you move to Kelviq** ([source](https://docs.kelviq.com/guides/migrate-from-lemon-squeezy))
+
+- [ ] Write to hi@kelviq.com **before** you send Lemon Squeezy's migration form. It asks for a Stripe account ID that only Kelviq can give you.
+- [ ] The import alone doesn't move the billing. Subscriptions arrive as history and keep renewing on Lemon Squeezy until the cards are copied and Kelviq moves them.
+- [ ] Imported plans and discount codes go live at once. Add `--no-publish-plans` and `--no-publish-discounts` if you want to check them first.
+- [ ] A license key is imported only if its order was. Run the import again shortly before you switch, for keys sold and devices activated since.
+- [ ] Turn off Lemon Squeezy's customer emails, and stop your webhook handler from removing access, before the subscriptions move.
+- [ ] If your app checks license keys, ship an update that asks Kelviq first. It has its own API.
+
+We know less about Kelviq than about the other five. [What we could check about it](https://migratepack.com/guides/where-to-move-from-lemon-squeezy/#kelviq).
 
 ## Two free scripts
 

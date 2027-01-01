@@ -4,7 +4,7 @@ Lemon Squeezy stops processing payments, renewals included, on **March 31, 2027*
 
 This page lists what each provider's own documentation says it brings over. Every row was checked on **December 30, 2026**. Providers change these pages often, so open the link before you decide.
 
-> **Who wrote this:** [MigratePack](https://migratepack.com), which offers a free check and sells a $29 code kit for this move. You don't need either to use this page. It is based on the linked documentation. We have not run these migrations on a live store, and we are not affiliated with any provider here. No link on this page earns us a commission.
+> **Who wrote this:** [MigratePack](https://migratepack.com). Our $29 kit is sold through Polar, which keeps a fee from each sale. No provider pays us for this page, and no link here earns us a commission. You don't need the kit to use this page. It is based on the linked documentation, and we have not run these migrations on a live store.
 
 ## What moves, by provider
 

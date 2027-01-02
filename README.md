@@ -33,6 +33,7 @@ This page lists what each provider's own documentation says it brings over. The 
 
 - [ ] A subscription that moves to Stripe arrives as `subscription_migrated` with the status `expired` and `cancelled: true`, although the customer still pays. An app that removes access on that status locks out paying customers. ([payload](https://docs.lemonsqueezy.com/help/webhooks/example-payloads), [what it means](https://docs.lemonsqueezy.com/migration/digital-fulfillment))
 - [ ] Save the Stripe IDs from `meta.migration` in that event. They are `null` in simulated events, so a simulation can't show that your app saves real ones. ([source](https://docs.lemonsqueezy.com/help/webhooks/example-payloads))
+- [ ] After the move, read from Stripe whether the customer still has access. Lemon Squeezy "sends no other webhooks for the move", so your copy of the old subscription can stay active even after the customer cancels on Stripe. ([source](https://docs.lemonsqueezy.com/migration/digital-fulfillment), in the prompt for coding agents)
 - [ ] Write the handler so that events can arrive twice or in any order. [Example code and a test list](https://migratepack.com/guides/lemon-squeezy-webhook-subscription-cancelled-trap/)
 
 **If you move to Polar** ([source](https://polar.sh/docs/migrate-lemon-squeezy))
